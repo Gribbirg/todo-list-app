@@ -1,9 +1,10 @@
-name: PR Build
+name: Deliver signed APK
 
 on:
-  pull_request:
-    paths-ignore:
-      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   gradleFlags: --parallel --stacktrace --no-configuration-cache --no-daemon
@@ -18,6 +19,7 @@ env:
 
 jobs:
   build-and-telegram-report:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

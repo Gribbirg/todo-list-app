@@ -187,3 +187,10 @@ fabric.properties
 # End of https://www.toptal.com/developers/gitignore/api/android,androidstudio,kotlin
 
 secrets.properties
+# Local environment and editors
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
